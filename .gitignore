@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+.venv-eval/
+venv/
+env/
+
+# Datasets and evaluation artifacts (do NOT commit full datasets)
+data/
+TrackEval/
+eval/outputs/
+eval/cache/
+*.zip
+*.webm
+*.avi
+*.mov
+*.mkv
+*.mp4
+!samples/*.mp4
+!samples/*.webm
+
+# Service runtime temp/uploads/outputs
+tmp/
+uploads/
+outputs/
+jobs/
+*.log
+
+# Local env and secrets
+.env
+.env.*
+*.secret
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

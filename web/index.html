@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV-2: Keep the ID — Moving-Camera Tracker</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Keep the ID</h1>
+        <p class="subtitle">Person tracking from a moving camera — Kalman filter + IoU/Hungarian + 4-DOF CMC</p>
+      </div>
+      <span id="health-badge" class="badge badge-pending">Checking service...</span>
+    </header>
+
+    <section class="card">
+      <h2>Upload a clip (max 20 s, max 200 MB)</h2>
+      <form id="upload-form" class="upload-form">
+        <input id="video-input" type="file" accept="video/*,.mp4,.webm,.mov,.avi,.mkv,.m4v" required />
+        <button id="submit-btn" type="submit">Track clip</button>
+      </form>
+      <p class="hint">CPU-only YOLO11n-ONNX detector + custom tracker. Output is encoded as browser-ready H.264 MP4.</p>
+    </section>
+
+    <section id="error-box" class="card card-error hidden" role="alert">
+      <strong>Request failed:</strong> <span id="error-text"></span>
+    </section>
+
+    <section id="progress-box" class="card hidden">
+      <div class="progress-header">
+        <span id="status-text">Queued...</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <section id="result-box" class="card hidden">
+      <div class="result-meta">
+        <h2>Tracked output</h2>
+        <div id="summary-stats" class="meta-stats"></div>
+      </div>
+      <video id="result-video" controls playsinline></video>
+      <div class="actions">
+        <a id="download-link" class="button-link" download>Download MP4</a>
+      </div>
+
+      <h3>Detected tracks (confirmed IDs)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>First seen (s)</th>
+              <th>Last seen (s)</th>
+              <th>Frames</th>
+              <th>Hits</th>
+            </tr>
+          </thead>
+          <tbody id="tracks-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

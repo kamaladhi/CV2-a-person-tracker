@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+.venv-eval
+__pycache__
+*.py[cod]
+.pytest_cache
+data
+TrackEval
+eval/outputs
+eval/cache
+docs
+tmp_jobs
+*.webm
+*.mp4
+*.log

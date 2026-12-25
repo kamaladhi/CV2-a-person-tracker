@@ -1,0 +1,2 @@
+This is a plain text file, not a video clip.
+Upload it to POST /track or the web UI to verify the unsupported_file_type error response.

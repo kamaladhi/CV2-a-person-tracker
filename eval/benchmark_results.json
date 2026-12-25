@@ -1,0 +1,29 @@
+{
+  "n20": {
+    "n_targets": 20,
+    "predict_ms": 0.1844,
+    "iou_matrix_ms": 0.0231,
+    "hungarian_only_ms": 0.013,
+    "match_total_ms": 0.0362
+  },
+  "n500": {
+    "n_targets": 500,
+    "predict_ms": 4.6807,
+    "iou_matrix_ms": 6.7418,
+    "hungarian_only_ms": 2.0171,
+    "match_total_ms": 8.7589
+  },
+  "growth_factors": {
+    "predict": 25.4,
+    "iou_matrix": 291.9,
+    "hungarian_only": 155.2
+  },
+  "cmc": {
+    "cmc_960x540_ms": 12.9
+  },
+  "detector_cpu": {
+    "yolo11n_onnx_cpu_ms_per_frame": 27.89,
+    "total_cpu_fps": 35.85,
+    "speedup_needed_for_40x15fps": 16.73
+  }
+}

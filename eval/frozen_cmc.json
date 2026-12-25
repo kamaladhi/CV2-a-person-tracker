@@ -1,0 +1,56 @@
+{
+  "note": "CMC tuned strictly on MOT17-09-FRCNN and MOT17-11-FRCNN with frozen baseline tracker params.",
+  "tracker": {
+    "iou_threshold": 0.2,
+    "min_hits": 2,
+    "max_lost_seconds": 4.0,
+    "det_conf_threshold": 0.4
+  },
+  "cmc": {
+    "min_inliers": 10,
+    "ransac_threshold": 3.0,
+    "max_corners": 300
+  },
+  "tune_combined": {
+    "HOTA": 52.40774873133758,
+    "IDF1": 62.332876242715116,
+    "MOTA": 56.188605108055015,
+    "IDSW": 55.0,
+    "DetA": 50.255104353496506,
+    "AssA": 54.68968331306361
+  },
+  "tune_per_seq": {
+    "MOT17-09-FRCNN": {
+      "HOTA": 49.748475085269355,
+      "IDF1": 64.35751483589681,
+      "MOTA": 54.328638497652584,
+      "IDSW": 19.0,
+      "DetA": 47.823964269094475,
+      "AssA": 51.77894420364092
+    },
+    "MOT17-11-FRCNN": {
+      "HOTA": 53.83741836798778,
+      "IDF1": 61.224219112673254,
+      "MOTA": 57.23823654090716,
+      "IDSW": 36.0,
+      "DetA": 51.622397850950904,
+      "AssA": 56.19361547693743
+    }
+  },
+  "tune_stats": {
+    "MOT17-09-FRCNN": {
+      "frames": 525.0,
+      "elapsed_s": 6.2442004000768065,
+      "ms_per_frame": 11.893715047765346,
+      "cmc_fallbacks": 0.0,
+      "cmc_calls": 524.0
+    },
+    "MOT17-11-FRCNN": {
+      "frames": 900.0,
+      "elapsed_s": 10.259904199978337,
+      "ms_per_frame": 11.399893555531484,
+      "cmc_fallbacks": 0.0,
+      "cmc_calls": 899.0
+    }
+  }
+}

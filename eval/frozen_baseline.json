@@ -1,0 +1,35 @@
+{
+  "note": "Frozen strictly on MOT17-09-FRCNN and MOT17-11-FRCNN before any test evaluation.",
+  "tracker": {
+    "iou_threshold": 0.2,
+    "min_hits": 2,
+    "max_lost_seconds": 4.0,
+    "det_conf_threshold": 0.4
+  },
+  "tune_combined": {
+    "HOTA": 46.95077282900921,
+    "IDF1": 58.347270466143485,
+    "MOTA": 53.95975882392791,
+    "IDSW": 83.0,
+    "DetA": 46.81090780716873,
+    "AssA": 47.22555338873566
+  },
+  "tune_per_seq": {
+    "MOT17-09-FRCNN": {
+      "HOTA": 49.768726726839894,
+      "IDF1": 64.35751483589681,
+      "MOTA": 54.328638497652584,
+      "IDSW": 19.0,
+      "DetA": 47.83090835774356,
+      "AssA": 51.82021530677478
+    },
+    "MOT17-11-FRCNN": {
+      "HOTA": 45.19320145965864,
+      "IDF1": 55.052449873854734,
+      "MOTA": 53.75158965663417,
+      "IDSW": 64.0,
+      "DetA": 46.355256224783375,
+      "AssA": 44.15361647140935
+    }
+  }
+}

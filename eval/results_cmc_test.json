@@ -1,0 +1,57 @@
+{
+  "split": "test",
+  "mode": "cmc",
+  "tracker_config": {
+    "iou_threshold": 0.2,
+    "min_hits": 2,
+    "max_lost_seconds": 4.0,
+    "det_conf_threshold": 0.4
+  },
+  "cmc_config": {
+    "min_inliers": 10,
+    "ransac_threshold": 3.0,
+    "max_corners": 300
+  },
+  "scores": {
+    "MOT17-04-FRCNN": {
+      "HOTA": 54.21773096932142,
+      "IDF1": 63.28685639444459,
+      "MOTA": 54.00677082238157,
+      "IDSW": 23.0,
+      "DetA": 48.224638882155375,
+      "AssA": 61.10016345563225
+    },
+    "MOT17-13-FRCNN": {
+      "HOTA": 47.41890812165984,
+      "IDF1": 58.476502616693985,
+      "MOTA": 48.39374677890397,
+      "IDSW": 173.0,
+      "DetA": 43.752761434008065,
+      "AssA": 51.80139817193861
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 52.94778808284549,
+      "IDF1": 62.30005964322507,
+      "MOTA": 52.902920657443545,
+      "IDSW": 196.0,
+      "DetA": 47.18544091087345,
+      "AssA": 59.67527541058924
+    }
+  },
+  "run_stats": {
+    "MOT17-04-FRCNN": {
+      "frames": 1050.0,
+      "elapsed_s": 15.299331900081597,
+      "ms_per_frame": 14.570792285791997,
+      "cmc_fallbacks": 0.0,
+      "cmc_calls": 1049.0
+    },
+    "MOT17-13-FRCNN": {
+      "frames": 750.0,
+      "elapsed_s": 9.25273179996293,
+      "ms_per_frame": 12.336975733283907,
+      "cmc_fallbacks": 0.0,
+      "cmc_calls": 749.0
+    }
+  }
+}

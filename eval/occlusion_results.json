@@ -1,0 +1,40 @@
+{
+  "config": {
+    "iou_threshold": 0.2,
+    "min_hits": 2,
+    "max_lost_seconds": 4.0,
+    "det_conf_threshold": 0.4
+  },
+  "results": [
+    {
+      "scenario": "stationary_2s_gap",
+      "vx_px_per_s": 0.0,
+      "gap_seconds": 2.0,
+      "orig_id": 1,
+      "reappear_id": 1,
+      "id_preserved": true,
+      "track_alive_at_reappear": true,
+      "predicted_iou_at_reappear": 1.0
+    },
+    {
+      "scenario": "moving_60px_s_2s_gap",
+      "vx_px_per_s": 60.0,
+      "gap_seconds": 2.0,
+      "orig_id": 1,
+      "reappear_id": 1,
+      "id_preserved": true,
+      "track_alive_at_reappear": true,
+      "predicted_iou_at_reappear": 0.939
+    },
+    {
+      "scenario": "moving_accel_miss_expired",
+      "vx_px_per_s": 60.0,
+      "gap_seconds": 4.5,
+      "orig_id": 1,
+      "reappear_id": 2,
+      "id_preserved": false,
+      "track_alive_at_reappear": false,
+      "predicted_iou_at_reappear": 0.0
+    }
+  ]
+}

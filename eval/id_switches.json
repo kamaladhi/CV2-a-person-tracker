@@ -1,0 +1,107 @@
+[
+  {
+    "sequence": "MOT17-13-FRCNN",
+    "gt_id": 47,
+    "before_frame": 13,
+    "after_frame": 14,
+    "gap_frames": 1,
+    "old_pred_id": 16,
+    "new_pred_id": 18,
+    "after_iou": 0.911,
+    "before_gt_box": [
+      793.0,
+      502.0,
+      813.0,
+      546.0
+    ],
+    "after_gt_box": [
+      792.0,
+      506.0,
+      812.0,
+      550.0
+    ],
+    "before_pred_box": [
+      790.65,
+      501.83,
+      809.73,
+      548.15
+    ],
+    "after_pred_box": [
+      792.46,
+      506.5,
+      811.39,
+      551.27
+    ],
+    "image": "docs/id_switches/switch_1.png"
+  },
+  {
+    "sequence": "MOT17-13-FRCNN",
+    "gt_id": 44,
+    "before_frame": 23,
+    "after_frame": 24,
+    "gap_frames": 1,
+    "old_pred_id": 22,
+    "new_pred_id": 30,
+    "after_iou": 0.595,
+    "before_gt_box": [
+      1302.0,
+      501.0,
+      1316.0,
+      546.0
+    ],
+    "after_gt_box": [
+      1303.0,
+      503.0,
+      1317.0,
+      548.0
+    ],
+    "before_pred_box": [
+      1297.81,
+      498.13,
+      1314.31,
+      545.37
+    ],
+    "after_pred_box": [
+      1304.74,
+      499.23,
+      1322.11,
+      548.1
+    ],
+    "image": "docs/id_switches/switch_2.png"
+  },
+  {
+    "sequence": "MOT17-13-FRCNN",
+    "gt_id": 15,
+    "before_frame": 54,
+    "after_frame": 55,
+    "gap_frames": 1,
+    "old_pred_id": 11,
+    "new_pred_id": 17,
+    "after_iou": 0.628,
+    "before_gt_box": [
+      587.0,
+      548.0,
+      619.0,
+      636.0
+    ],
+    "after_gt_box": [
+      584.0,
+      547.0,
+      617.0,
+      635.0
+    ],
+    "before_pred_box": [
+      592.91,
+      549.06,
+      626.67,
+      639.76
+    ],
+    "after_pred_box": [
+      579.37,
+      551.74,
+      609.79,
+      639.31
+    ],
+    "image": "docs/id_switches/switch_3.png"
+  }
+]

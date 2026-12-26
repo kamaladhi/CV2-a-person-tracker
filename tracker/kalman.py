@@ -1,14 +1,4 @@
-"""Constant-velocity Kalman filter for 2D bounding boxes.
-
-State vector (8D):
-    x = [cx, cy, w, h, vx, vy, vw, vh]^T
-
-Measurement vector (4D):
-    z = [cx, cy, w, h]^T
-
-All velocities are in pixels per second so prediction scales cleanly with
-variable frame intervals ``dt`` (in seconds).
-"""
+"""8D constant-velocity Kalman filter: [cx, cy, w, h, vx, vy, vw, vh], velocities in px/s."""
 
 from __future__ import annotations
 

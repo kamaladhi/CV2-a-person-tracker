@@ -1,12 +1,4 @@
-"""4-DOF Camera Motion Correction (CMC) using sparse optical flow + RANSAC.
-
-Estimates a partial affine transform (translation, rotation, uniform scale):
-    M = [A | t]
-mapping coordinates from the previous frame to the current frame.
-
-Person bounding boxes are masked out before selecting corners so the motion
-estimate reflects the static background rather than moving pedestrians.
-"""
+"""4-DOF partial-affine camera motion correction (LK optical flow + RANSAC, person boxes masked)."""
 
 from __future__ import annotations
 

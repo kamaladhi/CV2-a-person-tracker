@@ -1,11 +1,4 @@
-"""Multi-object tracker with time-based lifecycle and optional camera motion correction.
-
-Per-frame step order:
-    1. predict (Kalman constant-velocity step by ``dt`` seconds)
-    2. apply camera motion correction (if a CMC estimator is configured)
-    3. match (gated Hungarian assignment on ``1 - IoU``)
-    4. update matched tracks, start tentative tracks, delete misses/expired tracks
-"""
+"""Tracker: predict -> CMC (optional) -> match -> update/prune."""
 
 from __future__ import annotations
 
@@ -19,22 +12,16 @@ from tracker.kalman import KalmanBoxFilter
 
 
 class CMCEstimator(Protocol):
-    """Protocol implemented by camera motion correction estimators."""
-
     def estimate(
         self,
         prev_frame: np.ndarray,
         curr_frame: np.ndarray,
         mask_boxes: np.ndarray | None = None,
-    ) -> np.ndarray:
-        """Return a 2x3 affine matrix mapping prev_frame coords -> curr_frame coords."""
-        ...
+    ) -> np.ndarray: ...
 
 
 @dataclass
 class TrackConfig:
-    """Hyperparameters governing matching and track lifecycle."""
-
     iou_threshold: float = 0.3
     min_hits: int = 3
     max_lost_seconds: float = 2.5
@@ -43,8 +30,6 @@ class TrackConfig:
 
 @dataclass
 class TrackOutput:
-    """Confirmed track observation emitted for a single frame."""
-
     track_id: int
     box: np.ndarray  # [x1, y1, x2, y2]
     score: float
@@ -53,7 +38,6 @@ class TrackOutput:
 
 
 class Track:
-    """Single target track managed by :class:`Tracker`."""
 
     def __init__(
         self,

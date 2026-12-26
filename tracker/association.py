@@ -1,4 +1,4 @@
-"""Data association: vectorized IoU matrix and gated Hungarian matching."""
+"""IoU matrix and gated Hungarian assignment."""
 
 from __future__ import annotations
 

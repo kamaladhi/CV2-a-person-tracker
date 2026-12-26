@@ -98,9 +98,18 @@ def process_video(
 
     fps = meta.fps if meta.fps > 0 else 30.0
     dt = 1.0 / fps
-    out_w, out_h = _target_dimensions(meta.width, meta.height)
     max_frames = int(round((MAX_DURATION_SECONDS + 0.5) * fps))
     est_total = meta.nb_frames or max(int(round(meta.duration_sec * fps)), 1)
+
+    t_start = time.perf_counter()
+    ok_first, first_frame = cap.read()
+    if not ok_first or first_frame is None:
+        cap.release()
+        raise ValidationError("empty_video", "Video contained zero decodable frames.")
+
+    # Use decoded frame shape (not raw ffprobe metadata) so rotated portrait
+    # phone clips keep their true aspect ratio.
+    out_w, out_h = _target_dimensions(first_frame.shape[1], first_frame.shape[0])
 
     track_cfg, cmc_kwargs = load_tracker_params()
     cmc = AffineCMC(scale_x=1.0, scale_y=1.0, **cmc_kwargs) if ENABLE_CMC else None
@@ -114,15 +123,19 @@ def process_video(
     t_detect = 0.0
     t_track = 0.0
     t_encode = 0.0
-    t_start = time.perf_counter()
 
     frame_idx = 0
+    pending_frame: np.ndarray | None = first_frame
     try:
         while True:
             t0 = time.perf_counter()
-            ok, frame = cap.read()
-            if not ok:
-                break
+            if pending_frame is not None:
+                frame = pending_frame
+                pending_frame = None
+            else:
+                ok, frame = cap.read()
+                if not ok:
+                    break
             if frame.shape[1] != out_w or frame.shape[0] != out_h:
                 frame = cv2.resize(frame, (out_w, out_h), interpolation=cv2.INTER_AREA)
             t1 = time.perf_counter()
@@ -192,6 +205,7 @@ def process_video(
         proc.kill()
         proc.wait()
         cap.release()
+        output_path.unlink(missing_ok=True)
         raise
 
     cap.release()
